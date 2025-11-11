@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JoinHub — Gabung ke Discord / Roblox / WhatsApp / Instagram / DANA</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#e6eef6;background:linear-gradient(180deg,#071026 0%, #0b1220 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .container{width:100%;max-width:920px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.6);}
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;color:#022;box-shadow:0 6px 18px rgba(6,182,212,0.12)}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+    .card{background:var(--card);padding:14px;border-radius:12px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+    .card .title{display:flex;align-items:center;gap:10px;font-weight:600}
+    .card small{color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:0;background:var(--glass);color:inherit;cursor:pointer}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#7c3aed);color:#021;box-shadow:0 6px 18px rgba(12,22,39,0.6)}
+    .links{display:flex;gap:8px;flex-wrap:wrap}
+    footer{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .muted{color:var(--muted);font-size:13px}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:40}
+    .modal.show{display:flex}
+    .modal-card{width:100%;max-width:760px;background:#071428;border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03)}
+    label{display:block;font-size:13px;margin-bottom:6px}
+    input[type='text']{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    .row{display:grid;grid-template-columns:1fr 120px;gap:8px}
+    .top-actions{display:flex;gap:8px;align-items:center}
+    .copy{padding:8px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);cursor:pointer}
+    @media (max-width:560px){header{flex-direction:column;align-items:flex-start}.logo{width:56px;height:56px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">JH</div>
+      <div>
+        <h1>JoinHub</h1>
+        <p class="lead">Gabung ke Discord, Roblox, WhatsApp, Instagram — dan dukung kami lewat DANA 💙</p>
+      </div>
+      <div style="margin-left:auto" class="top-actions">
+        <button id="editLinks" class="btn">✏️ Edit Links</button>
+        <button id="openAll" class="btn primary">Open All</button>
+      </div>
+    </header>
+
+    <div class="cards">
+      <div class="card" id="card-discord">
+        <div class="title">🔊 Discord <small id="d-sub">Invite</small></div>
+        <div class="links">
+          <button class="btn primary" data-key="discord" id="discordBtn">Join Discord</button>
+          <button class="btn" data-key="discord" data-action="copy">Copy Invite</button>
+        </div>
+      </div>
+
+      <div class="card" id="card-roblox">
+        <div class="title">🕹️ Roblox <small id="r-sub">Group / Place</small></div>
+        <div class="links">
+          <button class="btn primary" data-key="roblox" id="robloxBtn">Visit Roblox</button>
+          <button class="btn" data-key="roblox" data-action="copy">Copy Link</button>
+        </div>
+      </div>
+
+      <div class="card" id="card-whatsapp">
+        <div class="title">💬 WhatsApp <small id="w-sub">Chat / Group</small></div>
+        <div class="links">
+          <button class="btn primary" data-key="whatsapp" id="whatsappBtn">Open WhatsApp</button>
+          <button class="btn" data-key="whatsapp" data-action="copy">Copy Link</button>
+        </div>
+      </div>
+
+      <div class="card" id="card-instagram">
+        <div class="title">📸 Instagram <small id="i-sub">Profile</small></div>
+        <div class="links">
+          <button class="btn primary" data-key="instagram" id="instagramBtn">Open Instagram</button>
+          <button class="btn" data-key="instagram" data-action="copy">Copy Link</button>
+        </div>
+      </div>
+
+      <!-- ✅ NEW: DANA donation card -->
+      <div class="card" id="card-dana">
+        <div class="title">💰 Dukung via DANA <small id="dana-sub">Donasi</small></div>
+        <div class="links">
+          <button class="btn primary" data-key="dana" id="danaBtn">Donate via DANA</button>
+          <button class="btn" data-key="dana" data-action="copy">Copy Link</button>
+        </div>
+        <small class="muted">Masukkan link DANA kamu (contoh: https://link.dana.id/minta/xxxx atau nomor DANA kamu).</small>
+      </div>
+    </div>
+
+    <footer>
+      <div class="muted">Klik "Edit Links" untuk mengatur tautanmu — tersimpan di browser.</div>
+      <div class="muted">Made with ♥ — JoinHub.</div>
+    </footer>
+  </div>
+
+  <!-- Modal edit -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong>Edit Links</strong>
+        <div>
+          <button id="saveBtn" class="btn primary">Save</button>
+          <button id="closeModal" class="btn">Close</button>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:10px">
+        <div><label for="discordInput">Discord</label><input id="discordInput" type="text" placeholder="https://discord.gg/xxxx" /></div>
+        <div><label for="robloxInput">Roblox</label><input id="robloxInput" type="text" placeholder="https://www.roblox.com/groups/..." /></div>
+        <div><label for="whatsappInput">WhatsApp</label><input id="whatsappInput" type="text" placeholder="https://wa.me/62812..." /></div>
+        <div><label for="instagramInput">Instagram</label><input id="instagramInput" type="text" placeholder="https://instagram.com/username" /></div>
+        <div><label for="danaInput">Link / Nomor DANA</label><input id="danaInput" type="text" placeholder="https://link.dana.id/minta/xxxx" /></div>
+        <div class="row"><input id="siteTitle" type="text" placeholder="Judul halaman (opsional)" /><button id="resetBtn" class="copy">Reset</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT = {title:'JoinHub',discord:'',roblox:'',whatsapp:'',instagram:'',dana:''};
+    const storageKey='joinhub_links_v2';
+    function load(){try{const raw=localStorage.getItem(storageKey);return raw?JSON.parse(raw):DEFAULT}catch(e){return DEFAULT}}
+    function save(obj){localStorage.setItem(storageKey,JSON.stringify(obj));}
+    const state=load();
+
+    const modal=document.getElementById('modal');
+    const editLinks=document.getElementById('editLinks');
+    const closeModal=document.getElementById('closeModal');
+    const saveBtn=document.getElementById('saveBtn');
+    const resetBtn=document.getElementById('resetBtn');
+    const discordInput=document.getElementById('discordInput');
+    const robloxInput=document.getElementById('robloxInput');
+    const whatsappInput=document.getElementById('whatsappInput');
+    const instagramInput=document.getElementById('instagramInput');
+    const danaInput=document.getElementById('danaInput');
+    const siteTitle=document.getElementById('siteTitle');
+
+    function populateInputs(){
+      discordInput.value=state.discord||'';robloxInput.value=state.roblox||'';
+      whatsappInput.value=state.whatsapp||'';instagramInput.value=state.instagram||'';
+      danaInput.value=state.dana||'';siteTitle.value=state.title||'';
+      document.querySelector('h1').textContent=state.title||'JoinHub';
+    }
+
+    function openLink(key){
+      const url=state[key];
+      if(!url)return alert('Link '+key+' belum diisi.');
+      let final=url;
+      if(key==='discord'&&!/^https?:\/\//i.test(url))final='https://discord.gg/'+url;
+      window.open(final,'_blank');
+    }
+
+    document.getElementById('discordBtn').onclick=()=>openLink('discord');
+    document.getElementById('robloxBtn').onclick=()=>openLink('roblox');
+    document.getElementById('whatsappBtn').onclick=()=>openLink('whatsapp');
+    document.getElementById('instagramBtn').onclick=()=>openLink('instagram');
+    document.getElementById('danaBtn').onclick=()=>openLink('dana');
+
+    document.querySelectorAll('[data-action="copy"]').forEach(btn=>{
+      btn.onclick=()=>{
+        const key=btn.getAttribute('data-key'),val=state[key]||'';
+        if(!val)return alert('Belum diisi.');navigator.clipboard.writeText(val).then(()=>{
+          btn.textContent='✅ Copied';setTimeout(()=>btn.textContent='Copy Link',1200);
+        });
+      };
+    });
+
+    editLinks.onclick=()=>{modal.classList.add('show');populateInputs();};
+    closeModal.onclick=()=>modal.classList.remove('show');
+    resetBtn.onclick=()=>{if(confirm('Reset semua link?')){localStorage.removeItem(storageKey);Object.assign(state,DEFAULT);populateInputs();alert('Reset selesai.')}};
+    saveBtn.onclick=()=>{
+      Object.assign(state,{
+        discord:discordInput.value.trim(),
+        roblox:robloxInput.value.trim(),
+        whatsapp:whatsappInput.value.trim(),
+        instagram:instagramInput.value.trim(),
+        dana:danaInput.value.trim(),
+        title:siteTitle.value.trim()||'JoinHub'
+      });
+      save(state);populateInputs();modal.classList.remove('show');alert('Tersimpan!');
+    };
+
+    document.getElementById('openAll').onclick=()=>{
+      ['discord','roblox','whatsapp','instagram','dana'].forEach(k=>{
+        if(state[k])window.open(state[k].startsWith('http')?state[k]:(k==='discord'?('https://discord.gg/'+state[k]):state[k]),'_blank');
+      });
+    };
+
+    populateInputs();
+  </script>
+</body>
+</html>
